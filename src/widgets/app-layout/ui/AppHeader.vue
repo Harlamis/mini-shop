@@ -30,13 +30,10 @@ watch(
         >Mini Shop</RouterLink
       >
 
-      <nav
-        class="ms-auto hidden items-center gap-1 md:flex"
-        aria-label="Головна навігація"
-        v-for="navItem in navItems"
-        :key="navItem.label"
-      >
+      <nav class="ms-auto hidden items-center gap-1 md:flex" aria-label="Головна навігація">
         <RouterLink
+          v-for="navItem in navItems"
+          :key="navItem.label"
           :to="navItem.to"
           class="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-muted hover:bg-elevated hover:text-highlighted"
           active-class="text-primary font-medium"
