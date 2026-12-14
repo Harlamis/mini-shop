@@ -3,7 +3,7 @@ import { ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import UButton from '@nuxt/ui/components/Button.vue'
 import UIcon from '@nuxt/ui/components/Icon.vue'
-import type { NavItem } from '@/widgets/model/NavItem'
+import type { NavItem } from '../model/types'
 
 const navItems: NavItem[] = [
   { label: 'Каталог', to: '/products', icon: 'i-lucide-store' },
@@ -51,7 +51,7 @@ watch(
         class="ms-auto md:hidden"
         variant="ghost"
         color="neutral"
-        :icon="isOpen ? 'i-lucide-x' : 'i-lucide-men'"
+        :icon="isOpen ? 'i-lucide-x' : 'i-lucide-menu'"
         aria-label="Меню"
         :aria-expanded="isOpen"
       />
