@@ -60,7 +60,7 @@ export const router = createRouter({
       path: '/orders/:id(\\d+)',
       name: RouteName.OrderDetails,
       component: () => import('@/pages/order-details').then((m) => m.OrderDetailsPage),
-      props: (route) => ({ id: Number(route.params.id) }),
+      props: true,
       meta: {
         title: 'Деталі замовлення',
       },
@@ -75,4 +75,9 @@ export const router = createRouter({
     },
   ],
   history: createWebHistory(import.meta.env.BASE_URL),
+  scrollBehavior: (to, from, savedPos) => savedPos ?? { top: 0 },
+})
+
+router.afterEach((to) => {
+  document.title = to.meta.title ? `${to.meta.title} - Mini Shop` : 'Mini Shop'
 })
