@@ -1,6 +1,78 @@
+import { RouteName } from '@/shared/config'
 import { createRouter, createWebHistory } from 'vue-router'
 
 export const router = createRouter({
-  routes: [],
+  routes: [
+    {
+      path: '/',
+      redirect: { name: RouteName.Catalog },
+    },
+    {
+      path: '/products',
+      name: RouteName.Catalog,
+      component: () => import('@/pages/catalog').then((m) => m.CatalogPage),
+      meta: {
+        title: 'Каталог',
+      },
+    },
+    {
+      path: '/products/:id(\\d+)',
+      name: RouteName.ProductDetails,
+      component: () => import('@/pages/product-details').then((m) => m.ProductDetailsPage),
+      meta: {
+        title: 'Деталі продукту',
+      },
+    },
+    {
+      path: '/favorites',
+      name: RouteName.Favorites,
+      component: () => import('@/pages/favorites').then((m) => m.FavoritesPage),
+      meta: {
+        title: 'Обране',
+      },
+    },
+    {
+      path: '/cart',
+      name: RouteName.Cart,
+      component: () => import('@/pages/cart').then((m) => m.CartPage),
+      meta: {
+        title: 'Кошик',
+      },
+    },
+    {
+      path: '/checkout',
+      name: RouteName.Checkout,
+      component: () => import('@/pages/checkout').then((m) => m.CheckoutPage),
+      meta: {
+        title: 'Оформлення замовлення',
+        requiresNonEmptyCart: true,
+      },
+    },
+    {
+      path: '/orders',
+      name: RouteName.Orders,
+      component: () => import('@/pages/orders').then((m) => m.OrdersPage),
+      meta: {
+        title: 'Мої замовлення',
+      },
+    },
+    {
+      path: '/orders/:id(\\d+)',
+      name: RouteName.OrderDetails,
+      component: () => import('@/pages/order-details').then((m) => m.OrderDetailsPage),
+      props: (route) => ({ id: Number(route.params.id) }),
+      meta: {
+        title: 'Деталі замовлення',
+      },
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      name: RouteName.NotFound,
+      component: () => import('@/pages/not-found').then((m) => m.NotFoundPage),
+      meta: {
+        title: 'Сторінку не знайдено',
+      },
+    },
+  ],
   history: createWebHistory(import.meta.env.BASE_URL),
 })
