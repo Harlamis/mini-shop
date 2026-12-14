@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouteName } from '@/shared/config'
+import UButton from '@nuxt/ui/components/Button.vue'
 </script>
 
 <template>
