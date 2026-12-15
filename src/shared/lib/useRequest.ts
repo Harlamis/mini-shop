@@ -1,6 +1,5 @@
 import { ref, shallowRef, computed, onScopeDispose } from 'vue'
-import { ApiError } from '../api'
-import { toApiError } from '../api/ApiError'
+import { toApiError, type ApiError } from '@/shared/api'
 
 export type RequestStatus = 'idle' | 'loading' | 'success' | 'error'
 
@@ -18,11 +17,12 @@ export function useRequest<TArgs extends unknown[], TData>(
   async function execute(...args: TArgs): Promise<TData | null> {
     controller?.abort()
     const current = new AbortController()
+    controller = current
     lastArgs = args
     status.value = 'loading'
     error.value = null
     try {
-      const result = fetcher(current.signal, ...args)
+      const result = await fetcher(current.signal, ...args)
       data.value = result
       status.value = 'success'
       return result

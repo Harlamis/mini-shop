@@ -28,8 +28,7 @@ export function toApiError(error: unknown): ApiError {
   return new ApiError('http', error.response.status, messageByStatus(error.response.status))
 }
 
-function messageByStatus(status: number | undefined): string {
-  if (!status) return 'Статус код відсутній'
+function messageByStatus(status: number): string {
   switch (true) {
     case status == 404:
       return 'Не знайдено'
