@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import UAlert from '@nuxt/ui/components/Alert.vue'
+import UButton from '@nuxt/ui/components/Button.vue'
+import UIcon from '@nuxt/ui/components/Icon.vue'
 import type { ApiError } from '../api'
 import type { RequestStatus } from '../lib'
 
@@ -17,22 +20,21 @@ const props = withDefaults(defineProps<AsyncStateProps>(), {
 
 const emits = defineEmits<{ retry: [] }>()
 
-// We don't need to interact with slots in <script> yet, so this is commented out so that slots's structures are cleear to read
-// const slots = defineSlots<{
-//   default(): unknown
-//   loading?(): unknown
-//   empty?(): unknown
-//   error?(props: { error: ApiError | null; retry: () => void }): unknown
-// }>()
+defineSlots<{
+  default(): unknown
+  loading?(): unknown
+  empty?(): unknown
+  error?(props: { error: ApiError | null; retry: () => void }): unknown
+}>()
 
 const retry = () => emits('retry')
 </script>
 <template>
   <div
+    v-if="status === 'loading'"
     role="status"
     aria-live="polite"
     class="flex justify-center py-12"
-    v-if="status === 'loading'"
   >
     <slot name="loading">
       <UIcon name="i-lucide-loader-circle" class="size-6 animate-spin text-muted" />
