@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { API_BASE_URL, API_TIMEOUT_MS } from './env'
+import { API_BASE_URL, API_TIMEOUT_MS } from '../config/env'
 import { toApiError } from './ApiError'
 
 export const http = axios.create({
