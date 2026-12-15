@@ -17,6 +17,7 @@ export const router = createRouter({
     },
     {
       path: '/products/:id(\\d+)',
+      props: (route) => ({id: Number(route.params.id)}),
       name: RouteName.ProductDetails,
       component: () => import('@/pages/product-details').then((m) => m.ProductDetailsPage),
       meta: {
@@ -57,7 +58,7 @@ export const router = createRouter({
       },
     },
     {
-      path: '/orders/:id(\\d+)',
+      path: '/orders/:orderId',
       name: RouteName.OrderDetails,
       component: () => import('@/pages/order-details').then((m) => m.OrderDetailsPage),
       props: true,
