@@ -2,7 +2,7 @@ import axios from 'axios'
 
 export type ApiErrorKind = 'canceled' | 'timeout' | 'network' | 'http' | 'unknown'
 
-class ApiError extends Error {
+export class ApiError extends Error {
   readonly kind: ApiErrorKind
   readonly status: number | null
   constructor(kind: ApiErrorKind, status: number | null = null, message: string) {
