@@ -19,6 +19,7 @@
   "dependencies": {
     "@nuxt/ui": "^4.13.2",
     "@vueuse/core": "^15.1.0",
+    "axios": "^1.22.0",
     "pinia": "^4.1.0",
     "pinia-plugin-persistedstate": "^4.7.1",
     "tailwindcss": "^4.3.5",
