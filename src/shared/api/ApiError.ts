@@ -5,7 +5,7 @@ export type ApiErrorKind = 'canceled' | 'timeout' | 'network' | 'http' | 'unknow
 export class ApiError extends Error {
   readonly kind: ApiErrorKind
   readonly status: number | null
-  constructor(kind: ApiErrorKind, status: number | null = null, message: string) {
+  constructor(kind: ApiErrorKind, message: string, status: number | null = null) {
     super(message)
     this.name = 'ApiError'
     this.kind = kind
@@ -15,17 +15,17 @@ export class ApiError extends Error {
 export function toApiError(error: unknown): ApiError {
   if (error instanceof ApiError) return error
 
-  if (axios.isCancel(error)) return new ApiError('canceled', null, 'Запит скасовано')
+  if (axios.isCancel(error)) return new ApiError('canceled', 'Запит скасовано')
 
-  if (!axios.isAxiosError(error)) return new ApiError('unknown', null, 'Сталась невідома помилка')
+  if (!axios.isAxiosError(error)) return new ApiError('unknown', 'Сталась невідома помилка')
 
   if (error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT') {
-    return new ApiError('timeout', null, 'Сервер не відповідає')
+    return new ApiError('timeout', 'Сервер не відповідає')
   }
 
-  if (!error.response) return new ApiError('network', null, "Немає з'єднання з мережею")
+  if (!error.response) return new ApiError('network', "Немає з'єднання з мережею")
 
-  return new ApiError('http', error.response.status, messageByStatus(error.response.status))
+  return new ApiError('http', messageByStatus(error.response.status), error.response.status)
 }
 
 function messageByStatus(status: number): string {
