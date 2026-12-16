@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import UButton from '@nuxt/ui/components/Button.vue'
 import { QuantityStepper } from '@/shared/ui'
+import { formatPrice } from '@/shared/lib'
 import type { CartLine } from '../model/types'
 
 const props = defineProps<{
@@ -19,11 +20,6 @@ const quantity = computed({
 })
 
 const lineTotal = computed(() => props.line.price * props.line.quantity)
-
-const priceFormatter = new Intl.NumberFormat('uk-UA', {
-  style: 'currency',
-  currency: 'USD',
-})
 </script>
 
 <template>
@@ -43,7 +39,7 @@ const priceFormatter = new Intl.NumberFormat('uk-UA', {
           {{ line.title }}
         </h3>
 
-        <p class="mt-1 text-sm text-muted">{{ priceFormatter.format(line.price) }} / шт.</p>
+        <p class="mt-1 text-sm text-muted">{{ formatPrice(line.price) }} / шт.</p>
       </div>
     </div>
 
@@ -51,7 +47,7 @@ const priceFormatter = new Intl.NumberFormat('uk-UA', {
       <QuantityStepper v-model="quantity" :min="1" :max="line.maxQuantity" />
 
       <span class="font-semibold text-highlighted">
-        {{ priceFormatter.format(lineTotal) }}
+        {{ formatPrice(lineTotal) }}
       </span>
 
       <UButton
