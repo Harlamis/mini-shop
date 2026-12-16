@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { UIcon } from '@nuxt/ui/components/Icon.vue'
 
 const props = withDefaults(defineProps<{ value?: number; readonly?: boolean; max?: number }>(), {
   readonly: false,
