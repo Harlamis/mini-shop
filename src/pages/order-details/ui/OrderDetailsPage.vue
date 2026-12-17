@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useRouter } from 'vue-router'
 import UButton from '@nuxt/ui/components/Button.vue'
 import UBadge from '@nuxt/ui/components/Badge.vue'
 import UIcon from '@nuxt/ui/components/Icon.vue'
 import { useOrdersStore } from '@/entities/order'
-import { CancelOrderButton } from '@/features/manage-order'
+import { CancelOrderButton, DeleteOrderButton } from '@/features/manage-order'
 import { RouteName } from '@/shared/config'
 import { formatPrice } from '@/shared/lib'
 
@@ -12,9 +13,14 @@ const props = defineProps<{
   orderId: string
 }>()
 
+const router = useRouter()
 const ordersStore = useOrdersStore()
 
 const order = computed(() => ordersStore.byId(props.orderId))
+
+async function returnToOrders() {
+  await router.push({ name: RouteName.Orders })
+}
 </script>
 
 <template>
@@ -101,6 +107,7 @@ const order = computed(() => ordersStore.byId(props.orderId))
             <dl class="grid gap-4 text-sm sm:grid-cols-2">
               <div>
                 <dt class="text-muted">ПІБ</dt>
+
                 <dd class="mt-1 break-words font-medium">
                   {{ order.customer.fullName }}
                 </dd>
@@ -108,6 +115,7 @@ const order = computed(() => ordersStore.byId(props.orderId))
 
               <div>
                 <dt class="text-muted">Телефон</dt>
+
                 <dd class="mt-1 break-words font-medium">
                   {{ order.customer.phone }}
                 </dd>
@@ -115,6 +123,7 @@ const order = computed(() => ordersStore.byId(props.orderId))
 
               <div>
                 <dt class="text-muted">Електронна пошта</dt>
+
                 <dd class="mt-1 break-words font-medium">
                   {{ order.customer.email }}
                 </dd>
@@ -128,6 +137,7 @@ const order = computed(() => ordersStore.byId(props.orderId))
             <dl class="space-y-3 text-sm">
               <div>
                 <dt class="text-muted">Спосіб доставки</dt>
+
                 <dd class="mt-1 font-medium">
                   {{ order.delivery.method === 'courier' ? "Кур'єрська доставка" : 'Самовивіз' }}
                 </dd>
@@ -135,6 +145,7 @@ const order = computed(() => ordersStore.byId(props.orderId))
 
               <div>
                 <dt class="text-muted">Місто</dt>
+
                 <dd class="mt-1 break-words font-medium">
                   {{ order.delivery.city }}
                 </dd>
@@ -142,6 +153,7 @@ const order = computed(() => ordersStore.byId(props.orderId))
 
               <div v-if="order.delivery.address">
                 <dt class="text-muted">Адреса</dt>
+
                 <dd class="mt-1 break-words font-medium">
                   {{ order.delivery.address }}
                 </dd>
@@ -149,6 +161,7 @@ const order = computed(() => ordersStore.byId(props.orderId))
 
               <div v-if="order.comment">
                 <dt class="text-muted">Коментар</dt>
+
                 <dd class="mt-1 break-words whitespace-pre-wrap">
                   {{ order.comment }}
                 </dd>
@@ -163,6 +176,7 @@ const order = computed(() => ordersStore.byId(props.orderId))
           <dl class="space-y-3 text-sm">
             <div class="flex items-center justify-between gap-3">
               <dt class="text-muted">Вартість товарів</dt>
+
               <dd>{{ formatPrice(order.total) }}</dd>
             </div>
 
@@ -171,21 +185,26 @@ const order = computed(() => ordersStore.byId(props.orderId))
               class="flex items-center justify-between gap-3"
             >
               <dt class="text-muted">Знижка</dt>
+
               <dd class="text-success">-{{ formatPrice(order.total - order.discountedTotal) }}</dd>
             </div>
           </dl>
 
           <div class="flex items-center justify-between gap-3 border-t border-default pt-4">
-            <span class="font-semibold">Разом</span>
+            <span class="font-semibold"> Разом </span>
 
             <span class="text-xl font-bold text-highlighted">
               {{ formatPrice(order.discountedTotal) }}
             </span>
           </div>
 
-          <CancelOrderButton v-if="order.status === 'placed'" :order-id="order.id" />
+          <div class="flex flex-col items-start gap-3">
+            <CancelOrderButton v-if="order.status === 'placed'" :order-id="order.id" />
 
-          <p v-else class="text-sm text-error">Це замовлення скасовано.</p>
+            <p v-else class="text-sm text-error">Це замовлення скасовано.</p>
+
+            <DeleteOrderButton :order-id="order.id" @deleted="returnToOrders" />
+          </div>
         </aside>
       </div>
     </template>
