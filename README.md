@@ -6,6 +6,8 @@
 
 Демо: <https://mini-shop-teal-zeta.vercel.app/>
 
+[Проект](https://github.com/users/Harlamis/projects/2)
+
 ## Команда
 
 | Учасник               | GitHub                                       | Що робив                                                                  |
