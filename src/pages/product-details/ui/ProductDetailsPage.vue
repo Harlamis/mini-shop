@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { useProduct } from '@/entities/product'
 import { AddToCartButton } from '@/features/add-to-cart'
-import { AsyncState } from '@/shared/ui'
+import { ToggleFavoriteButton } from '@/features/toggle-favorite'
+import { AsyncState, RatingStars } from '@/shared/ui'
 import { RouteName } from '@/shared/config'
 import UAlert from '@nuxt/ui/components/Alert.vue'
 import UBadge from '@nuxt/ui/components/Badge.vue'
@@ -50,6 +51,8 @@ const { data: product, status, error, retry } = useProduct(() => props.id)
           <h1 class="text-2xl font-bold">{{ product.title }}</h1>
         </div>
 
+        <RatingStars :value="product.rating" readonly />
+
         <div class="flex items-baseline gap-3">
           <span class="text-2xl font-bold">
             {{ formatPrice(product.finalPrice) }}
@@ -79,7 +82,7 @@ const { data: product, status, error, retry } = useProduct(() => props.id)
         <div class="flex flex-wrap gap-2">
           <AddToCartButton :product="product" />
 
-          <UButton icon="i-lucide-heart" size="lg" variant="outline"> В обране </UButton>
+          <ToggleFavoriteButton :product-id="product.id" :product-title="product.title" />
         </div>
       </div>
     </article>
