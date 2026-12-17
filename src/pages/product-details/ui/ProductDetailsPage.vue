@@ -9,6 +9,8 @@ import UIcon from '@nuxt/ui/components/Icon.vue'
 import { formatPrice } from '@/shared/lib'
 import ProductGallery from './ProductGallery.vue'
 import RelatedProducts from './RelatedProducts.vue'
+import { ToggleFavoriteButton } from '@/features/toggle-favorite/index.ts'
+import RatingStars from '@/shared/ui/RatingStars.vue'
 const props = defineProps<{ id: number }>()
 const { data: product, status, error, retry } = useProduct(() => props.id)
 </script>
@@ -39,6 +41,7 @@ const { data: product, status, error, retry } = useProduct(() => props.id)
           <p v-if="product.brand" class="text-sm text-muted">{{ product.brand }}</p>
           <h1 class="text-2xl font-bold">{{ product.title }}</h1>
         </div>
+        <RatingStars :value="product.rating" readonly />
         <div class="flex items-baseline gap-3">
           <span class="text-2xl font-bold">{{ formatPrice(product.finalPrice) }}</span>
           <span v-if="product.discountPercent" class="text-muted line-through">{{
@@ -59,7 +62,7 @@ const { data: product, status, error, retry } = useProduct(() => props.id)
           <UButton :disabled="!product.inStock" icon="i-lucide-shopping-cart" size="lg"
             >В кошик</UButton
           >
-          <UButton icon="i-lucide-heart" size="lg" variant="outline">В обране</UButton>
+          <ToggleFavoriteButton :product-id="product.id" :product-title="product.title" />
         </div>
       </div>
     </article>
