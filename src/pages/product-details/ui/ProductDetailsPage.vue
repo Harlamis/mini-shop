@@ -10,6 +10,7 @@ import UButton from '@nuxt/ui/components/Button.vue'
 import UIcon from '@nuxt/ui/components/Icon.vue'
 import { formatPrice } from '@/shared/lib'
 import ProductGallery from './ProductGallery.vue'
+import ProductReviews from './ProductReviews.vue'
 import RelatedProducts from './RelatedProducts.vue'
 
 const props = defineProps<{ id: number }>()
@@ -87,7 +88,11 @@ const { data: product, status, error, retry } = useProduct(() => props.id)
       </div>
     </article>
 
-    <!-- місце для відгуків -->
+    <ProductReviews
+      v-if="status === 'success' && product"
+      :product-id="product.id"
+      :api-reviews="product.reviews"
+    />
 
     <RelatedProducts
       v-if="status === 'success' && product"
