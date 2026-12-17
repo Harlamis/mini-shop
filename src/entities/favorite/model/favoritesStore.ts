@@ -1,8 +1,8 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 
-export const useFavoriteStore = defineStore(
-  'favorite',
+export const useFavoritesStore = defineStore(
+  'favorites',
   () => {
     const ids = ref<number[]>([])
 

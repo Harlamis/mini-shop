@@ -1,1 +1,1 @@
-export { useFavoriteStore } from './model/favoriteStore'
+export { useFavoritesStore } from './model/favoritesStore'

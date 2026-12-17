@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import UButton from '@nuxt/ui/components/Button.vue'
-import { useFavoriteStore } from '@/entities/favorite'
+import { useFavoritesStore } from '@/entities/favorite'
 
 const props = defineProps<{
   productId: number
   productTitle: string
 }>()
 
-const favoriteStore = useFavoriteStore()
+const favoritesStore = useFavoritesStore()
 
-const isFavorite = computed(() => favoriteStore.has(props.productId))
+const isFavorite = computed(() => favoritesStore.has(props.productId))
 </script>
 
 <template>
@@ -22,6 +22,6 @@ const isFavorite = computed(() => favoriteStore.has(props.productId))
     :ui="{ leadingIcon: isFavorite ? '[&_*]:fill-current' : '' }"
     :aria-pressed="isFavorite"
     :aria-label="`Обране: ${productTitle}`"
-    @click="favoriteStore.toggle(productId)"
+    @click="favoritesStore.toggle(productId)"
   />
 </template>
