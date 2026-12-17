@@ -1,17 +1,35 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { storeToRefs } from 'pinia'
 import { RouterLink, useRoute } from 'vue-router'
 import UButton from '@nuxt/ui/components/Button.vue'
+import UBadge from '@nuxt/ui/components/Badge.vue'
 import UIcon from '@nuxt/ui/components/Icon.vue'
 import { RouteName } from '@/shared/config'
+import { ThemeToggle } from '@/features/toggle-theme'
+import { useCartStore } from '@/entities/cart'
+import { useFavoritesStore } from '@/entities/favorite'
 import type { NavItem } from '../model/types'
 
-const navItems: NavItem[] = [
+const { count: favoritesCount } = storeToRefs(useFavoritesStore())
+const { totalQuantity: cartCount } = storeToRefs(useCartStore())
+
+const navItems = computed<NavItem[]>(() => [
   { label: 'Каталог', to: { name: RouteName.Catalog }, icon: 'i-lucide-store' },
-  { label: 'Обране', to: { name: RouteName.Favorites }, icon: 'i-lucide-heart' },
-  { label: 'Кошик', to: { name: RouteName.Cart }, icon: 'i-lucide-shopping-cart' },
+  {
+    label: 'Обране',
+    to: { name: RouteName.Favorites },
+    icon: 'i-lucide-heart',
+    badge: favoritesCount.value,
+  },
+  {
+    label: 'Кошик',
+    to: { name: RouteName.Cart },
+    icon: 'i-lucide-shopping-cart',
+    badge: cartCount.value,
+  },
   { label: 'Замовлення', to: { name: RouteName.Orders }, icon: 'i-lucide-package' },
-]
+])
 const isOpen = ref(false)
 const toggle = () => {
   isOpen.value = !isOpen.value
@@ -41,12 +59,15 @@ watch(
         >
           <UIcon :name="navItem.icon" class="size-4" />
           <span>{{ navItem.label }}</span>
+          <UBadge v-if="navItem.badge" size="sm" class="ml-1">{{ navItem.badge }}</UBadge>
         </RouterLink>
       </nav>
 
+      <ThemeToggle class="ms-auto md:ms-0" />
+
       <UButton
         @click="toggle"
-        class="ms-auto md:hidden"
+        class="md:hidden"
         variant="ghost"
         color="neutral"
         :icon="isOpen ? 'i-lucide-x' : 'i-lucide-menu'"
@@ -69,6 +90,7 @@ watch(
       >
         <UIcon :name="navItem.icon" class="size-4" />
         <span>{{ navItem.label }}</span>
+        <UBadge v-if="navItem.badge" size="sm" class="ml-1">{{ navItem.badge }}</UBadge>
       </RouterLink>
     </nav>
   </header>

@@ -4,4 +4,5 @@ export interface NavItem {
   label: string
   to: RouteLocationRaw
   icon: string
+  badge?: number
 }
