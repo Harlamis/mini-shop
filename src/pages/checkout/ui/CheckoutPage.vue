@@ -109,7 +109,7 @@ onBeforeRouteLeave(() => {
       :dismissible="false"
       :close="false"
       title="Залишити оформлення замовлення?"
-      description="Введені дані не буде збережено. Ви впевнені, що хочете залиши сторінку?"
+      description="Введені дані не буде збережено. Ви впевнені, що хочете залишити сторінку?"
       :ui="{ footer: 'flex-wrap justify-end' }"
     >
       <template #footer>
