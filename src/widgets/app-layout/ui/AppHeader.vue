@@ -4,6 +4,7 @@ import { RouterLink, useRoute } from 'vue-router'
 import UButton from '@nuxt/ui/components/Button.vue'
 import UIcon from '@nuxt/ui/components/Icon.vue'
 import { RouteName } from '@/shared/config'
+import { ThemeToggle } from '@/features/toggle-theme'
 import type { NavItem } from '../model/types'
 
 const navItems: NavItem[] = [
@@ -44,9 +45,11 @@ watch(
         </RouterLink>
       </nav>
 
+      <ThemeToggle class="ms-auto md:ms-0" />
+
       <UButton
         @click="toggle"
-        class="ms-auto md:hidden"
+        class="md:hidden"
         variant="ghost"
         color="neutral"
         :icon="isOpen ? 'i-lucide-x' : 'i-lucide-menu'"
