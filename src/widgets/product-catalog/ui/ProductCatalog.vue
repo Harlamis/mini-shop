@@ -13,6 +13,10 @@ const props = defineProps<{
   params: ProductListParams
 }>()
 
+const emit = defineEmits<{
+  pageOutOfRange: [lastPage: number]
+}>()
+
 const q = defineModel<string>('q', { default: '' })
 const category = defineModel<string>('category')
 const sort = defineModel<SortValue>('sort')
@@ -26,12 +30,11 @@ const emptyText = computed(() =>
   props.params.q ? `За запитом «${props.params.q}» нічого не знайдено` : 'Товарів не знайдено',
 )
 
-// Keep current cards mounted while reloading, otherwise TransitionGroup has nothing to move
 const isReloading = computed(() => status.value === 'loading' && !isEmpty.value)
 const viewStatus = computed(() => (isReloading.value ? 'success' : status.value))
 
 watch(data, (value) => {
-  if (value && page.value > value.totalPages) page.value = value.totalPages
+  if (value && page.value > value.totalPages) emit('pageOutOfRange', value.totalPages)
 })
 
 function onRetry() {

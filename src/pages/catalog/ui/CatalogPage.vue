@@ -2,7 +2,7 @@
 import { ProductCatalog } from '@/widgets/product-catalog'
 import { useCatalogQuery } from '../model/useCatalogQuery'
 
-const { params, q, category, sort, page } = useCatalogQuery()
+const { params, q, category, sort, page, correctPage } = useCatalogQuery()
 </script>
 
 <template>
@@ -15,6 +15,7 @@ const { params, q, category, sort, page } = useCatalogQuery()
       v-model:sort="sort"
       v-model:page="page"
       :params="params"
+      @page-out-of-range="correctPage"
     />
   </section>
 </template>

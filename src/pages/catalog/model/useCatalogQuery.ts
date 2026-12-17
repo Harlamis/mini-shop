@@ -116,5 +116,9 @@ export function useCatalogQuery() {
     },
   })
 
-  return { params, q, category, sort, page }
+  function correctPage(value: number) {
+    navigate({ page: value }, 'replace')
+  }
+
+  return { params, q, category, sort, page, correctPage }
 }
