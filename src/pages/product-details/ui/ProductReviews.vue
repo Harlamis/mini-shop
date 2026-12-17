@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import UBadge from '@nuxt/ui/components/Badge.vue'
+import UButton from '@nuxt/ui/components/Button.vue'
+import UModal from '@nuxt/ui/components/Modal.vue'
 import type { ProductReview } from '@/entities/product'
 import { useReviewsStore, type MyReview } from '@/entities/review'
 import { ReviewForm } from '@/features/write-review'
@@ -37,6 +39,21 @@ const items = computed<ReviewItem[]>(() =>
 )
 
 const formatDate = (date: Date) => date.toLocaleDateString('uk-UA')
+
+const editingId = ref<string | null>(null)
+const deletingId = ref<string | null>(null)
+
+const isDeleteOpen = computed({
+  get: () => deletingId.value !== null,
+  set: (open) => {
+    if (!open) deletingId.value = null
+  },
+})
+
+function confirmDelete() {
+  if (deletingId.value) store.remove(deletingId.value)
+  deletingId.value = null
+}
 </script>
 
 <template>
@@ -47,7 +64,15 @@ const formatDate = (date: Date) => date.toLocaleDateString('uk-UA')
 
     <ul class="flex flex-col gap-3">
       <li v-for="item in items" :key="item.key" class="rounded-lg border border-default p-4">
-        <div class="flex flex-col gap-2">
+        <ReviewForm
+          v-if="item.source === 'mine' && item.review.id === editingId"
+          :product-id="productId"
+          :initial="item.review"
+          @saved="editingId = null"
+          @cancel="editingId = null"
+        />
+
+        <div v-else class="flex flex-col gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <span class="font-medium">
               {{ item.source === 'mine' ? item.review.authorName : item.author }}
@@ -62,8 +87,39 @@ const formatDate = (date: Date) => date.toLocaleDateString('uk-UA')
             </time>
           </div>
           <p>{{ item.source === 'mine' ? item.review.comment : item.comment }}</p>
+
+          <div v-if="item.source === 'mine'" class="flex gap-1">
+            <UButton
+              size="sm"
+              variant="ghost"
+              icon="i-lucide-pencil"
+              @click="editingId = item.review.id"
+            >
+              Редагувати
+            </UButton>
+            <UButton
+              size="sm"
+              variant="ghost"
+              color="error"
+              icon="i-lucide-trash-2"
+              @click="deletingId = item.review.id"
+            >
+              Видалити
+            </UButton>
+          </div>
         </div>
       </li>
     </ul>
+
+    <UModal
+      v-model:open="isDeleteOpen"
+      title="Видалити відгук?"
+      description="Це не можна скасувати."
+    >
+      <template #footer>
+        <UButton variant="ghost" color="neutral" @click="deletingId = null">Скасувати</UButton>
+        <UButton color="error" @click="confirmDelete">Видалити</UButton>
+      </template>
+    </UModal>
   </section>
 </template>
