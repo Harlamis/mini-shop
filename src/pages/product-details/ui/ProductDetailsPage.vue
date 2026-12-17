@@ -66,7 +66,6 @@ const { data: product, status, error, retry } = useProduct(() => props.id)
 
     <!-- місце для відгуків -->
 
-    <!-- подібні товари -->
     <RelatedProducts
       v-if="status === 'success' && product"
       :category="product.categorySlug"
