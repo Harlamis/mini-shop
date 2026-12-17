@@ -1,9 +1,7 @@
-import type { Order } from '../model/types'
-import type { OrderResponseDto } from './types'
+import type { Order, OrderDetails } from '../model/types'
+import type { OrderResponseDto } from './dto'
 
-export type OrderDetailsInput = Pick<Order, 'customer' | 'delivery' | 'comment'>
-
-export function mapOrderResponse(response: OrderResponseDto, details: OrderDetailsInput): Order {
+export function mapOrderResponse(response: OrderResponseDto, details: OrderDetails): Order {
   return {
     id: crypto.randomUUID(),
     remoteCartId: response.id,

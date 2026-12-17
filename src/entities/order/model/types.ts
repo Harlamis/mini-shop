@@ -28,3 +28,5 @@ export interface Order {
   total: number
   discountedTotal: number
 }
+
+export type OrderDetails = Pick<Order, 'customer' | 'delivery' | 'comment'>

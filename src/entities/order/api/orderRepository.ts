@@ -1,9 +1,10 @@
 import { http } from '@/shared/api'
-import type { OrderLine } from '../model/types'
-import type { CreateOrderRequest, OrderResponseDto } from './types'
+import type { Order, OrderDetails, OrderLine } from '../model/types'
+import type { CreateOrderRequest, OrderResponseDto } from './dto'
+import { mapOrderResponse } from './mappers'
 
 export const orderRepository = {
-  async create(lines: OrderLine[], signal?: AbortSignal): Promise<OrderResponseDto> {
+  async create(lines: OrderLine[], details: OrderDetails, signal?: AbortSignal): Promise<Order> {
     const payload: CreateOrderRequest = {
       userId: 1,
       products: lines.map((line) => ({
@@ -14,6 +15,6 @@ export const orderRepository = {
 
     const { data } = await http.post<OrderResponseDto>('/carts/add', payload, { signal })
 
-    return data
+    return mapOrderResponse(data, details)
   },
 }
