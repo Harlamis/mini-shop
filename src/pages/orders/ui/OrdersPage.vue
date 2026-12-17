@@ -3,7 +3,7 @@ import UButton from '@nuxt/ui/components/Button.vue'
 import UBadge from '@nuxt/ui/components/Badge.vue'
 import UIcon from '@nuxt/ui/components/Icon.vue'
 import { useOrdersStore } from '@/entities/order'
-import { CancelOrderButton } from '@/features/manage-order'
+import { CancelOrderButton, DeleteOrderButton } from '@/features/manage-order'
 import { RouteName } from '@/shared/config'
 import { formatPrice } from '@/shared/lib'
 
@@ -73,6 +73,8 @@ const ordersStore = useOrdersStore()
 
           <div class="flex flex-wrap gap-2">
             <CancelOrderButton v-if="order.status === 'placed'" :order-id="order.id" />
+
+            <DeleteOrderButton :order-id="order.id" />
 
             <UButton
               :to="{
